@@ -6,6 +6,17 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
+### Added
+- macOS: the first Mac version, for Apple Silicon Macs (M1 and later) on macOS 13.3 Ventura or later. It has a Mac menu bar (Settings ⌘,, Close ⌘W, Quit ⌘Q, Edit, Window, Help), shows shortcuts as ⌘ ⇧ ⌥, and finds Claude Code for the AI assistant even when GraphEmUp is started from the Dock. The app isn't signed by Apple yet, so macOS asks you to allow it the first time: see [First launch on macOS](https://github.com/BGuardian76/GraphEmUp#first-launch-on-macos).
+- New-version notice: at startup (at most once a day) GraphEmUp checks this repository's releases and, when there's a newer version, shows a notice with What's new and a download link. About shows the update status with Check now, and App Settings → General turns the check off. Nothing about you or your databases is sent.
+- Format query: lays a query out one clause per line with keywords in capitals (Format under each notebook cell, or Shift+Alt+F / ⇧⌥F in any query editor). Only spaces and keyword case change; strings, comments, names and parameters stay exactly as written.
+- Property statistics in the schema window: for a label or relationship type, read a sample of its first 100, 1,000 or 10,000 nodes or relationships and see, for each property, how many have it, its types (mixed types flagged), how many different values, the range of numbers and dates, and the most common values. Properties missing from the schema are pointed out. It's a read-only query, and the values stay in the window.
+- Index health in Database info: indexes no query has read since the server started counting (Neo4j 5 and later), rarely read ones, indexes not online, and duplicates. It also lists the indexes your own queries would have used, from the plans in the query history, with the queries behind them. It names indexes but never creates or drops them.
+- Running now, in the Performance window: what the server is running at this moment, longest first, refreshed every few seconds and pausable, with elapsed time, memory, page hits, locks and waiting, and which notebook ran it when it came from GraphEmUp. Without admin rights Neo4j shows only your own transactions. View only: GraphEmUp doesn't stop queries, and parameter values are never shown.
+- Server log, in the Performance window: import a copy of the server's `query.log` (Neo4j Enterprise and Aura write it; ask whoever runs the server) and browse its queries by total time, runs, median, p95 and failures, with runs over time, users, clients, errors and the slowest runs. Plain or gzipped files, from Neo4j 3.5 to 5, in text or JSON. Everything stays on your computer, parameter values are dropped, and the tab never connects to the database. This is new: if a log isn't recognised, please open an issue.
+
+### Changed
+- The Performance window has three tabs: History (as before), Running now and Server log.
 
 ## [0.1.20] - 2026-11-27
 ### Added
