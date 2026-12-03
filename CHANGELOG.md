@@ -6,6 +6,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
+
+## [0.1.21] - 2026-12-03
 ### Added
 - macOS: the first Mac version, for Apple Silicon Macs (M1 and later) on macOS 13.3 Ventura or later. It has a Mac menu bar (Settings ⌘,, Close ⌘W, Quit ⌘Q, Edit, Window, Help), shows shortcuts as ⌘ ⇧ ⌥, and finds Claude Code for the AI assistant even when GraphEmUp is started from the Dock. The app isn't signed by Apple yet, so macOS asks you to allow it the first time: see [First launch on macOS](https://github.com/BGuardian76/GraphEmUp#first-launch-on-macos).
 - New-version notice: at startup (at most once a day) GraphEmUp checks this repository's releases and, when there's a newer version, shows a notice with What's new and a download link. About shows the update status with Check now, and App Settings → General turns the check off. Nothing about you or your databases is sent.
