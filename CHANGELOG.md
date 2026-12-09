@@ -9,11 +9,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Added
 - Voyage: a 3D window to leave running on a screen while someone talks about a database. An avatar travels a random walk along the database's real relationships. Nodes appear as lights in their label's colour, with their names (or anonymously, labels only), and relationships as faint lines. It pauses at each node, and neighbours appear ahead as it goes. There are two worlds: Night sea, a sailboat under the stars, and Deep space, a small ship flying among planets. Each world has its own optional ambient sound, made in the app with no audio files, and a note on reaching each node. You choose the world, the labels shown, the speed, a label to start from, and the sound; settings are saved per connection, in the window's ⚙ panel or in Connection Settings → Voyage. Fullscreen with F, pause with Space, sound with M. Open it from a connection's ⋯ menu. It only reads: each step is one small read query.
 - Notebooks: while a cell reruns, its last result stays visible, dimmed, until the new one arrives, instead of the cell going blank. An error replaces it, and Stop brings it back. App Settings → Notebook turns it off.
+- Auto-refresh in notebook cells: ⟳ Refresh under a cell reruns it every 5 s, 10 s, 30 s, 1 min or 5 min, to watch a count or a result change. The result is updated in place, and the table keeps its sort and filter. It only reads (a query that writes is refused), isn't recorded in the query history, waits while the notebook or the window is hidden, and pauses after an error or Stop until you run the cell again. Saved with the cell.
 
 ### Changed
 - Each connection has a ⋯ menu (top right of a card, end of a row) with Voyage and Edit…, so the card's footer keeps Schema, Notebook, Performance and Info.
 
 ### Fixed
+- AI assistant: in a long conversation, when Claude Code compacts it (summarises the older part), GraphEmUp now gives it the schema again, so its answers don't lose track of the database.
 - Windows: GraphEmUp now brings the Visual C++ runtime it needs, so it starts on a Windows that doesn't have it, instead of failing with "MSVCP140.dll was not found".
 - When WebGL isn't available (in some virtual machines, over remote desktop, or with outdated graphics drivers), graphs say so and suggest what to do, instead of showing an error; results open in the table, and Voyage is greyed out with the reason.
 - Notebooks: a query plan no longer shows through when you switch to another notebook tab.
