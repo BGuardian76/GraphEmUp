@@ -8,9 +8,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 ### Added
 - Voyage: a 3D window to leave running on a screen while someone talks about a database. An avatar travels a random walk along the database's real relationships. Nodes appear as lights in their label's colour, with their names (or anonymously, labels only), and relationships as faint lines. It pauses at each node, and neighbours appear ahead as it goes. There are two worlds: Night sea, a sailboat under the stars, and Deep space, a small ship flying among planets. Each world has its own optional ambient sound, made in the app with no audio files, and a note on reaching each node. You choose the world, the labels shown, the speed, a label to start from, and the sound; settings are saved per connection, in the window's ⚙ panel or in Connection Settings → Voyage. Fullscreen with F, pause with Space, sound with M. Open it from a connection's ⋯ menu. It only reads: each step is one small read query.
+- Notebooks: while a cell reruns, its last result stays visible, dimmed, until the new one arrives, instead of the cell going blank. An error replaces it, and Stop brings it back. App Settings → Notebook turns it off.
 
 ### Changed
 - Each connection has a ⋯ menu (top right of a card, end of a row) with Voyage and Edit…, so the card's footer keeps Schema, Notebook, Performance and Info.
+
+### Fixed
+- Windows: GraphEmUp now brings the Visual C++ runtime it needs, so it starts on a Windows that doesn't have it, instead of failing with "MSVCP140.dll was not found".
+- When WebGL isn't available (in some virtual machines, over remote desktop, or with outdated graphics drivers), graphs say so and suggest what to do, instead of showing an error; results open in the table, and Voyage is greyed out with the reason.
+- Notebooks: a query plan no longer shows through when you switch to another notebook tab.
+- Linux: the window's title-bar buttons (minimise, maximise, close) work again on Wayland (Tauri 2.12).
+- Server log: tested against real `query.log` files from Neo4j 5.26 and 4.4, text and JSON. Background queries from tools and drivers (such as cypher-shell's ping and routing lookups) are left out, a query that Neo4j 5 logs as finished twice counts once, failures before a transaction or database was chosen and schema commands are read correctly, and errors without a Neo4j code are grouped by their message.
 
 ## [0.1.21] - 2026-12-03
 ### Added
