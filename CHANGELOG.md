@@ -6,6 +6,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
+
+## [0.1.22] - 2026-12-09
 ### Added
 - Voyage: a 3D window to leave running on a screen while someone talks about a database. An avatar travels a random walk along the database's real relationships. Nodes appear as lights in their label's colour, with their names (or anonymously, labels only), and relationships as faint lines. It pauses at each node, and neighbours appear ahead as it goes. There are two worlds: Night sea, a sailboat under the stars, and Deep space, a small ship flying among planets. Each world has its own optional ambient sound, made in the app with no audio files, and a note on reaching each node. You choose the world, the labels shown, the speed, a label to start from, and the sound; settings are saved per connection, in the window's ⚙ panel or in Connection Settings → Voyage. Fullscreen with F, pause with Space, sound with M. Open it from a connection's ⋯ menu. It only reads: each step is one small read query.
 - Notebooks: while a cell reruns, its last result stays visible, dimmed, until the new one arrives, instead of the cell going blank. An error replaces it, and Stop brings it back. App Settings → Notebook turns it off.
