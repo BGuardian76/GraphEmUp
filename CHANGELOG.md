@@ -6,6 +6,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
+
+## [0.1.23] - 2026-12-22
 ### Added
 - Graph modeller: design a graph model in its own window, apart from any connection, from the new Models tab in the main window. Draw labels and relationships with the Select, Label and Relationship tools (V, L, R) or type `Person-ACTED_IN->Movie` in the quick entry bar, and give each a colour, a note and typed properties, as rows or as text (paste a list). Arrange, align, zoom, grid, snap and a minimap; copy and paste between models; undo and redo. A label can be drawn in several boxes to avoid crossing lines, and they stay one label. Models save themselves as you go.
 - New models from one + New dialog: empty, from a connection's live schema or a saved snapshot, from an arrows.app JSON export, or by opening a model file. The Models tab has nested folders and a filter that also matches labels and relationship types.
