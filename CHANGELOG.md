@@ -6,6 +6,19 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
+### Added
+- Graph modeller: design a graph model in its own window, apart from any connection, from the new Models tab in the main window. Draw labels and relationships with the Select, Label and Relationship tools (V, L, R) or type `Person-ACTED_IN->Movie` in the quick entry bar, and give each a colour, a note and typed properties, as rows or as text (paste a list). Arrange, align, zoom, grid, snap and a minimap; copy and paste between models; undo and redo. A label can be drawn in several boxes to avoid crossing lines, and they stay one label. Models save themselves as you go.
+- New models from one + New dialog: empty, from a connection's live schema or a saved snapshot, from an arrows.app JSON export, or by opening a model file. The Models tab has nested folders and a filter that also matches labels and relationship types.
+- Compare a model with any connection's live schema or a snapshot: what matches, what's different and what's missing from the database is marked on the drawing, and the side panel lists the differences. It only reads the database.
+- Models from the schema and result graphs: their Model menu makes a new model from the schema, a label and its neighbours, a result or the nodes you picked, adds them to a model, or compares the connection with a model. A model's label or relationship can be sent to a notebook as a read-only query.
+- In a model window: Ctrl+F (⌘F) finds labels, types and properties; Outline lists every label and relationship; Checks points out labels without properties or relationships, properties with mixed types and names that don't follow Neo4j's naming (with Rename and Rename all); Versions saves a version inside the model, compares with it or restores it.
+- Export a model as PNG, SVG, Markdown, Arrows JSON (which imports back with its property types) or a model file. GraphEmUp never generates `CREATE` queries from a model.
+- Shared folders: add a folder on disk, such as a cloned git repository, and its notebooks (`*.notebook.json`) and models (`*.model.json`) appear next to your own, in its real folders, so a team can keep them in git. Shared notebooks show in every connection and run in whichever one you open them from. Make, duplicate, move, copy both ways and delete files and folders there; files are only written when their content changes, and changes on disk (a `git pull`) show up within seconds, asking first if you were editing the same file. Notebook windows and the Models tab each have their own list of shared folders, and a folder can be in both. + New in the Models tab can put the model straight into a shared folder.
+- Kubernetes: a connection can reach Neo4j through `kubectl port-forward` (Connection Settings → Reach via), with context, namespace, target and port picked from your cluster. GraphEmUp starts the tunnel when a window needs it, shares it between windows, restarts it if it drops and stops it when you're done. kubectl must be installed; its path can be set in App Settings → General.
+- App Settings → Graphs → Mouse wheel: choose whether the wheel zooms or scrolls in graphs and models. Dragging with the middle button always moves the view.
+
+### Changed
+- The dashed "+ New connection" card at the end of the connections list is gone; use + New in the toolbar.
 
 ## [0.1.22] - 2026-12-09
 ### Added
