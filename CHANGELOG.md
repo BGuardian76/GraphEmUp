@@ -6,6 +6,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
+
+## [0.1.24] - 2026-12-23
 ### Added
 - Main window: Connections and Models now share a layout made for long lists. At the left are the places: Favourites (click a row's star), Recent and All, plus Open now and your environments for connections, and folders and shared folders for models. At the right is what the chosen place holds, as a compact list or cards, with the sort next to it. The filter looks everywhere, whichever place is showing, and Ctrl+F (⌘F) jumps to it; for connections it also matches the environment. With only a few items the places start hidden, and a button shows them.
 - Large models: models with hundreds of labels and thousands of relationships are now practical to work with. They open whole, you can zoom out much further, and zooming, panning, selecting and moving boxes stay quick, because only what's near the view is drawn. Property rows and relationship labels appear from 40 % zoom. Boxes can show their name only, and relationship lines can all show, be faint, or show only for what's selected. A notice says when a step will take a moment. The new App Settings → Models has the defaults, and each model window can switch in its side panel.
