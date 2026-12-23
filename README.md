@@ -8,11 +8,11 @@ This repository hosts **installers and release notes only**. It is the public do
 
 ## Features
 
-- **Connections:** several named connection profiles, open side by side, with environment tags (e.g. Dev, Prod), directly or through a `kubectl port-forward` tunnel. Passwords are encrypted, with the key in the OS keychain (on macOS, in a key file only your user can read).
+- **Connections:** several named connection profiles, open side by side, with environment tags (e.g. Dev, Prod), favourites and recent ones at hand, directly or through a `kubectl port-forward` tunnel. Passwords are encrypted, with the key in the OS keychain (on macOS, in a key file only your user can read).
 - **Schema viewer:** each database's labels, relationship types and properties as a graph. Query the schema itself with Cypher, save snapshots, and compare versions or two connections (Dev against Prod). Property statistics from a sample: how many nodes have each property, its types and its most common values.
 - **Cypher notebooks:** queries in cells, organised in folders and tabs, with results as a graph, table or JSON. Parameters with inputs above each query, cells that take values from earlier cells' results, auto-refresh to watch a result change, and Format to tidy a query.
 - **Graph exploration:** expand and hide nodes, find paths, search, many layouts, and analyse results (PageRank, bridges, communities) without any server plugin.
-- **Graph modeller:** design a graph model by drawing or typing it, start it from a database's schema or an arrows.app file, compare it with a live database or a snapshot, keep versions, and export it as PNG, SVG, Markdown or Arrows JSON.
+- **Graph modeller:** design a graph model by drawing or typing it, start it from a database's schema or an arrows.app file, arrange it by groups or around a label, compare it with a live database or a snapshot, keep versions, and export it as PNG, SVG, Markdown or Arrows JSON. Works with models of hundreds of labels and thousands of relationships.
 - **Shared folders:** keep notebooks and models in a folder such as a git repository, so the whole team sees the same ones; changes from a `git pull` show up on their own.
 - **Voyage:** a 3D window to leave running while you present a database: a sailboat or a spaceship travels through its real data, with nodes as lights in their label's colour, optional ambient sound and fullscreen. It only reads.
 - **Query performance:** execution plans, query history, what the server is running now, a browser for the server's `query.log`, and index health (unused, duplicated and missing indexes).

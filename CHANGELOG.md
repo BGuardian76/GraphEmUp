@@ -6,6 +6,18 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
+### Added
+- Main window: Connections and Models now share a layout made for long lists. At the left are the places: Favourites (click a row's star), Recent and All, plus Open now and your environments for connections, and folders and shared folders for models. At the right is what the chosen place holds, as a compact list or cards, with the sort next to it. The filter looks everywhere, whichever place is showing, and Ctrl+F (⌘F) jumps to it; for connections it also matches the environment. With only a few items the places start hidden, and a button shows them.
+- Large models: models with hundreds of labels and thousands of relationships are now practical to work with. They open whole, you can zoom out much further, and zooming, panning, selecting and moving boxes stay quick, because only what's near the view is drawn. Property rows and relationship labels appear from 40 % zoom. Boxes can show their name only, and relationship lines can all show, be faint, or show only for what's selected. A notice says when a step will take a moment. The new App Settings → Models has the defaults, and each model window can switch in its side panel.
+- Arrange by groups: puts the labels most linked to each other together in framed, named groups, with the few that are linked to many others in a group of their own. Groups are saved with the model and are yours to edit: click a title to select its boxes, drag it to move them, double-click it to rename the group, press Ctrl+G (⌘G) to group the selected boxes, or right-click to move boxes to another group or out of theirs. Arranging again keeps your groups; Find groups again starts anew.
+- More ways to arrange a model: as a network; around the selection, with the boxes linked to it in rings by distance; the selection only, leaving the rest where it is; and the groups only, moving each one whole.
+- New model from the selection or from a group: a copy of those boxes and the relationships between them, optionally with the boxes linked to them, in a model of its own.
+- Shared folders are now offered when you make a model from a graph, add to a model or compare with one, and shared models are listed among those to compare with a connection.
+
+### Changed
+- Connections show as a compact list by default on new installations. If you had saved any settings, yours stay as they were; the buttons at the top right switch between list and cards.
+- In the Models tab, folders and shared folders moved from the page to the places at the left. + New makes the model in the folder showing, and the tab's count includes shared models.
+- In models with more than 1,500 relationships, Arrange now works by groups, since arranging them in layers could take minutes. App Settings → Models changes that number.
 
 ## [0.1.23] - 2026-12-22
 ### Added
