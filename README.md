@@ -9,7 +9,7 @@ This repository hosts **installers and release notes only**. It is the public do
 ## Features
 
 - **Connections:** several named connection profiles, open side by side, with environment tags (e.g. Dev, Prod), favourites and recent ones at hand, directly or through a `kubectl port-forward` tunnel. Passwords are encrypted, with the key in the OS keychain (on macOS, in a key file only your user can read).
-- **Schema viewer:** each database's labels, relationship types and properties as a graph. Query the schema itself with Cypher, save snapshots, and compare versions or two connections (Dev against Prod). Property statistics from a sample: how many nodes have each property, its types and its most common values.
+- **Schema viewer:** each database's labels, relationship types and properties as a graph, read completely so that no rare property is missed ([or from a sample](#complete-or-sample-schemas)). Query the schema itself with Cypher, save snapshots, and compare versions or two connections (Dev against Prod). Property statistics from a sample: how many nodes have each property, its types and its most common values.
 - **Cypher notebooks:** queries in cells, organised in folders and tabs, with results as a graph, table or JSON. Parameters with inputs above each query, cells that take values from earlier cells' results, auto-refresh to watch a result change, and Format to tidy a query.
 - **Graph exploration:** expand and hide nodes, find paths, search, many layouts, and analyse results (PageRank, bridges, communities) without any server plugin.
 - **Graph modeller:** design a graph model by drawing or typing it, start it from a database's schema or an arrows.app file, arrange it by groups or around a label, compare it with a live database or a snapshot, keep versions, and export it as PNG, SVG, Markdown or Arrows JSON. Works with models of hundreds of labels and thousands of relationships.
@@ -20,6 +20,24 @@ This repository hosts **installers and release notes only**. It is the public do
 - **Read-only friendly:** notebooks run read-only unless you allow writes, and nothing in GraphEmUp changes a database on its own.
 - **Themes:** light and dark, Dracula, Nord, Solarized and Catppuccin.
 - **Windows, macOS and Linux.** GraphEmUp tells you when a new version is out (you can turn that off).
+
+## Complete or sample schemas
+
+Neo4j keeps no list of which properties each label has, so the only way to know them all is to look at every node and relationship. GraphEmUp can do that, or look at just a few:
+
+| | ✓ Complete (default) | ~ Sample |
+|---|---|---|
+| Looks at | every node and relationship | a few of each label and type |
+| Rare properties | all found | may be missing |
+| Load on the server | one heavy read, which can take minutes on a large database | light |
+| When | once, then saved on your computer | each time it's needed |
+
+**Which to choose:** keep Complete unless the database is very large, or so busy that a long read would be a problem. Change it for each connection in **Connection Settings → Schema**.
+
+- You can keep working while a complete schema is read, and stop it at any time.
+- With Complete chosen, it's read again when you ask, or when labels or relationship types are added or removed. New properties on labels you already have can't be noticed that way, so after 7 days GraphEmUp reminds you that the schema is getting old.
+- The icon of each connection's schema shows which one you have: ✓ or ~.
+- Only the names of labels, relationship types and properties, and the properties' types, are read into the schema and saved: never your data.
 
 ## Download
 

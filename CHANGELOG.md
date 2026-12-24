@@ -7,6 +7,24 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+**Your schema is now complete.** GraphEmUp used to look at only some of your nodes, so rare properties could be missing, and differently each time. Now it reads every node and relationship once, in the background, and saves the result. On a very large or busy database you can choose a sample instead: see [Complete or sample schemas](https://github.com/BGuardian76/GraphEmUp#complete-or-sample-schemas).
+
+### Added
+- Complete schemas: the first time a connection's schema is needed, GraphEmUp goes through the whole database, showing its progress, with Stop, while you keep working with a quick sample. The result has every label, relationship type and property, with all the types each property has, and only relationships that really exist. It's saved on your computer and used by the schema window, snapshots, notebooks (autocomplete and the AI assistant), new models and Compare. Only names and types are saved, never your data.
+- Light on the server: a database is read only once at a time in the whole app. Other windows, and other connections to the same database, wait for that read, and connections with the same address, database and user share the result.
+- See which schema you have: each connection's schema icon has a ✓ when a complete schema is saved or a ~ when it uses a sample, and a Sample tag shows in the schema window, notebooks and Compare. Use a sample goes back to one.
+- Reminder of an old schema: new properties can't be noticed without reading everything again, so after 7 days GraphEmUp says how old the schema is and offers to read it again. Connection Settings → Schema changes the days or turns it off. It also says when labels or relationship types were added or removed since; with Complete chosen, it then reads the schema again by itself.
+- Kinds in models: say that a label is a kind of another, such as Actor of Person, with the Kind tool (K), by dragging the triangle on a box's top edge, from the right-click menu or in Properties. It's drawn as a dotted line. Kinds are GraphEmUp's own notes: exports, Compare and Checks leave them out.
+- Reviewing a comparison between a model and a database: the new Differences tab lists them by label, with a filter, fixes and Previous / Next, and Only differences fades what's alike on the drawing.
+
+### Changed
+- Connections use a complete schema by default, including those you already had, unless you had chosen how properties are read in Connection Settings → Schema.
+- Comparing a model looks only at what the model draws by default, for models of part of a database. Whole database also lists what only the database has.
+- Arrange on large models no longer makes groups: it arranges them as a network. Arrange by groups is still there when you want framed groups.
+
+### Fixed
+- A model made from a connection's schema no longer shows false differences when compared with that same database.
+
 ## [0.1.24] - 2026-12-23
 ### Added
 - Main window: Connections and Models now share a layout made for long lists. At the left are the places: Favourites (click a row's star), Recent and All, plus Open now and your environments for connections, and folders and shared folders for models. At the right is what the chosen place holds, as a compact list or cards, with the sort next to it. The filter looks everywhere, whichever place is showing, and Ctrl+F (⌘F) jumps to it; for connections it also matches the environment. With only a few items the places start hidden, and a button shows them.
