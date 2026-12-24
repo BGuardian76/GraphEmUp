@@ -9,21 +9,49 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 **Your schema is now complete.** GraphEmUp used to look at only some of your nodes, so rare properties could be missing, and differently each time. Now it reads every node and relationship once, in the background, and saves the result. On a very large or busy database you can choose a sample instead: see [Complete or sample schemas](https://github.com/BGuardian76/GraphEmUp#complete-or-sample-schemas).
 
+**Models are ready for teams.** Leave notes, decisions and questions on a model, reply to them, and share the model's file without writing over each other's work. Comparing a model with a database now helps you go through the differences and fix them.
+
 ### Added
+
+**Schemas**
 - Complete schemas: the first time a connection's schema is needed, GraphEmUp goes through the whole database, showing its progress, with Stop, while you keep working with a quick sample. The result has every label, relationship type and property, with all the types each property has, and only relationships that really exist. It's saved on your computer and used by the schema window, snapshots, notebooks (autocomplete and the AI assistant), new models and Compare. Only names and types are saved, never your data.
 - Light on the server: a database is read only once at a time in the whole app. Other windows, and other connections to the same database, wait for that read, and connections with the same address, database and user share the result.
 - See which schema you have: each connection's schema icon has a ✓ when a complete schema is saved or a ~ when it uses a sample, and a Sample tag shows in the schema window, notebooks and Compare. Use a sample goes back to one.
 - Reminder of an old schema: new properties can't be noticed without reading everything again, so after 7 days GraphEmUp says how old the schema is and offers to read it again. Connection Settings → Schema changes the days or turns it off. It also says when labels or relationship types were added or removed since; with Complete chosen, it then reads the schema again by itself.
-- Kinds in models: say that a label is a kind of another, such as Actor of Person, with the Kind tool (K), by dragging the triangle on a box's top edge, from the right-click menu or in Properties. It's drawn as a dotted line. Kinds are GraphEmUp's own notes: exports, Compare and Checks leave them out.
-- Reviewing a comparison between a model and a database: the new Differences tab lists them by label, with a filter, fixes and Previous / Next, and Only differences fades what's alike on the drawing.
+
+**Notes on models**
+- Leave a note, a decision or a question on a label, a relationship, one of their properties, a kind or the whole model, from the right-click menu or in Properties. Notes can be replied to, and questions resolved.
+- They're signed with your name, asked for the first time and kept in App Settings → General.
+- A speech bubble marks what has notes, yellow while a question is open. Notes on the whole model show as a button in the canvas's top left corner. The new Notes tab lists them all, with a filter.
+- They're saved in the model's file, so a shared model brings its notes along. Older versions of GraphEmUp drop them when they save the model.
+- Exporting a model as Markdown can include its decisions and questions, and the other notes if you want, with their replies and the names of who wrote them.
+
+**Comparing a model with a database**
+- The new Differences tab lists the differences by label, with a filter, fixes and Previous / Next, and Fade on the drawing dims what's alike. The labels that differ most go first, or choose A to Z.
+- Fix several at once: Take changes a label and its relationships to be as in the database, and Take all does it for everything listed, after asking. One Undo takes it back, nothing is removed from the model, and the database is never touched.
+- Accept a difference (✓) when the model is right: it goes to an Accepted list, is saved with the model, and comes back if the difference changes.
+- Likely renames: a label or relationship type missing from the database that seems to be there by another name is pointed out, with Rename.
+
+**Drawing models**
+- Kinds: say that a label is a kind of another, such as Actor of Person, with the Kind tool (K), by dragging the triangle on a box's top edge, from the right-click menu or in Properties. It's drawn as a dotted line. Kinds are only for reading the model: images, exports, Compare and Checks leave them out.
+- Reach a label that's out of view, to relate it or say it's a kind of another: the view moves along when you drag to the edge of the canvas, and clicking the arrow or the triangle on a box, instead of dragging it, opens a list of labels to choose from (or type a new one, for a relationship). Add a relationship to… in the right-click menu opens it too.
+- A label's Properties list its relationships by type and direction, each a way to it and, while comparing, with how they differ.
+- A label's or relationship's properties are a click away while another tab is showing: use the handle on the box's bottom edge, or Properties in the right-click menu.
 
 ### Changed
 - Connections use a complete schema by default, including those you already had, unless you had chosen how properties are read in Connection Settings → Schema.
 - Comparing a model looks only at what the model draws by default, for models of part of a database. Whole database also lists what only the database has.
+- Comparing a model marks its differences with symbols as well as colours: ≠ for different and ✕ for missing from the database, on boxes and relationships, in the Differences tab and in exported images. Missing is no longer dashed, so it can't be taken for a kind.
 - Arrange on large models no longer makes groups: it arranges them as a network. Arrange by groups is still there when you want framed groups.
+- The selection in a model is easy to see in any theme: a ring around the box, clear of its own colour, and a band behind the relationship, at any zoom.
+- The text about a label or relationship in a model, until now called Note, is now its Description.
+- How to draw a model has its own Help tab in the side panel, instead of being at the end of Properties.
 
 ### Fixed
+- Two people working on the same model file: saving now checks first whether someone else changed it, instead of writing over their version. If you both changed the drawing, GraphEmUp asks whose to keep, and the notes of both are kept either way. A file left with git conflicts isn't written over without asking.
 - A model made from a connection's schema no longer shows false differences when compared with that same database.
+- Moving the view with the right button or Space no longer cancels a relationship waiting for its second label, and moving it exactly sideways or up and down no longer jumps back.
+- A name typed while zoomed out is big enough to read.
 
 ## [0.1.24] - 2026-12-23
 ### Added
