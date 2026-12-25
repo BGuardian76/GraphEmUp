@@ -34,6 +34,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 **Notebooks**
 - Text cells: write between your queries in Markdown, with headings, lists, tables, links and formulas (`$x^2$`, or `$$…$$` on its own line), using + Add text. Double-click to edit, with a preview. Text is never run, and it's kept in shared notebooks and in Markdown files, both ways. Older versions of GraphEmUp show it as a disabled query.
+- Graph facts, in a result graph's Analyse menu: what kind of graph is shown, with its size, density, degrees, islands, diameter, triangles and clustering, and whether it's connected, a tree, bipartite, acyclic or Eulerian. Show highlights why on the drawing (the cycle, the longest shortest path, the two sides). Copy the facts, or add them as text below the query. They're of the graph shown, not the whole database.
 - + Add cell is now also above the first cell.
 
 **Drawing models**
@@ -52,6 +53,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Arrange on large models no longer makes groups: it arranges them as a network. Arrange by groups is still there when you want framed groups.
 - The selection in a model is easy to see in any theme: a ring around the box, clear of its own colour, and a band behind the relationship, at any zoom.
 - The text about a label or relationship in a model, until now called Note, is now its Description.
+- Analyse: Bridges is now called In between (betweenness), as in graph theory a bridge is something else.
 - How to draw a model has its own Help tab in the side panel, instead of being at the end of Properties.
 
 ### Fixed
