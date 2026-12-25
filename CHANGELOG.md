@@ -37,7 +37,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Graph facts, in a result graph's Analyse menu: what kind of graph is shown, with its size, density, degrees, islands, diameter, triangles and clustering, and whether it's connected, a tree, bipartite, acyclic or Eulerian. Show highlights why on the drawing (the cycle, the longest shortest path, the two sides). Copy the facts, or add them as text below the query. They're of the graph shown, not the whole database.
 - Matrix, in a result graph's Analyse menu: the adjacency, degree, Laplacian or incidence matrix of the graph shown, following directions or not, ordered by label, name, degree or island. Point at a cell to see its nodes and relationships on the drawing. Copy it as LaTeX, NumPy, MATLAB or CSV, or add a small one as a formula below the query.
 - Export graphs to other tools: TikZ for figures in LaTeX, laid out as on screen; GraphML with properties, positions and colors for Gephi, yEd, NetworkX or igraph; and edge lists separated by commas, tabs or spaces. For result graphs and the schema.
-- + Add cell is now also above the first cell.
+- + Add cell is now also above the first cell. Between cells, + Add cell and + Add text show when you point at the gap, so cells sit closer together.
+- Drag a result's bottom edge to make it higher or lower. The height is saved with the notebook; double-click for the usual one.
 - Graph tools with names: Arrange, Analyse, Model and Export are now in a bar over the graph, beside the search. Zoom, reset view and full screen are always on the graph.
 - One side panel for a graph's details, facts, matrix, ranking and groups, with a tab each, beside the graph instead of over it. The graph makes room, and goes back to how it was when the panel closes. In narrow cells it still goes over the graph.
 - Hide query folds a cell's query to its first line, giving its room to the result.
