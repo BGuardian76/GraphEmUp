@@ -38,6 +38,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Matrix, in a result graph's Analyse menu: the adjacency, degree, Laplacian or incidence matrix of the graph shown, following directions or not, ordered by label, name, degree or island. Point at a cell to see its nodes and relationships on the drawing. Copy it as LaTeX, NumPy, MATLAB or CSV, or add a small one as a formula below the query.
 - Export graphs to other tools: TikZ for figures in LaTeX, laid out as on screen; GraphML with properties, positions and colors for Gephi, yEd, NetworkX or igraph; and edge lists separated by commas, tabs or spaces. For result graphs and the schema.
 - + Add cell is now also above the first cell.
+- Graph tools with names: Arrange, Analyse, Model and Export are now in a bar over the graph, beside the search. Zoom, reset view and full screen are always on the graph.
+- One side panel for a graph's details, facts, matrix, ranking and groups, with a tab each, beside the graph instead of over it. The graph makes room, and goes back to how it was when the panel closes. In narrow cells it still goes over the graph.
+- Hide query folds a cell's query to its first line, giving its room to the result.
+- Clearer cells: the query with Run, then the result with its views as tabs and its rows and time. Profile and auto-refresh are in the ▾ beside Run, Format is in the editor's corner, and moving, duplicating, renaming, disabling and deleting a cell are in its ⋯ menu.
 
 **Drawing models**
 - Views: work with part of a large model in a smaller drawing with only some of its labels, placed their own way. Make one from the selected boxes, a group, a label and what's linked to it, or a use case. A number on a box says how many labels linked to it aren't in the view: click it to bring them. The model stays one: a label renamed in a view is renamed everywhere, and taking one out of a view doesn't delete it. Views are saved in the model's file, and older versions of GraphEmUp drop them when they save the model.
