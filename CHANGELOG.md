@@ -33,6 +33,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Likely renames: a label or relationship type missing from the database that seems to be there by another name is pointed out, with Rename.
 
 **Drawing models**
+- Views: work with part of a large model in a smaller drawing with only some of its labels, placed their own way. Make one from the selected boxes, a group, a label and what's linked to it, or a use case. A number on a box says how many labels linked to it aren't in the view: click it to bring them. The model stays one: a label renamed in a view is renamed everywhere, and taking one out of a view doesn't delete it. Views are saved in the model's file, and older versions of GraphEmUp drop them when they save the model.
+- Use cases: say what the model must be able to answer, by hand or from the queries in your notebooks, each with its path (`Actor-ACTED_IN->Movie`). The new tab shows which ones a change to the model breaks, adds what's missing, and starts a query for them in a notebook.
+- Required, unique and key properties: say what identifies a label, and what must always be there, with the button beside each property's type or by typing it (`id: Integer key`). They show on the boxes and in images, Markdown and Arrows exports. Compare checks them against the database's constraints, new models from a database come with them, and Checks lists the labels with no key.
 - Kinds: say that a label is a kind of another, such as Actor of Person, with the Kind tool (K), by dragging the triangle on a box's top edge, from the right-click menu or in Properties. It's drawn as a dotted line. Kinds are only for reading the model: images, exports, Compare and Checks leave them out.
 - Reach a label that's out of view, to relate it or say it's a kind of another: the view moves along when you drag to the edge of the canvas, and clicking the arrow or the triangle on a box, instead of dragging it, opens a list of labels to choose from (or type a new one, for a relationship). Add a relationship to… in the right-click menu opens it too.
 - A label's Properties list its relationships by type and direction, each a way to it and, while comparing, with how they differ.
@@ -48,6 +51,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - How to draw a model has its own Help tab in the side panel, instead of being at the end of Properties.
 
 ### Fixed
+- After typing a label in the model window's bottom box and clicking the drawing, Delete and Undo work on the drawing again, instead of staying in the box.
 - Two people working on the same model file: saving now checks first whether someone else changed it, instead of writing over their version. If you both changed the drawing, GraphEmUp asks whose to keep, and the notes of both are kept either way. A file left with git conflicts isn't written over without asking.
 - A model made from a connection's schema no longer shows false differences when compared with that same database.
 - Moving the view with the right button or Space no longer cancels a relationship waiting for its second label, and moving it exactly sideways or up and down no longer jumps back.
