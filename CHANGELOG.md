@@ -56,6 +56,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - A model made from a connection's schema no longer shows false differences when compared with that same database.
 - Moving the view with the right button or Space no longer cancels a relationship waiting for its second label, and moving it exactly sideways or up and down no longer jumps back.
 - A name typed while zoomed out is big enough to read.
+- The Models tab no longer shows models from shared folders as recent files for a moment, and coming back to it shows its list at once.
 
 ## [0.1.24] - 2026-12-23
 ### Added
