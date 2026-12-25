@@ -32,6 +32,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Accept a difference (✓) when the model is right: it goes to an Accepted list, is saved with the model, and comes back if the difference changes.
 - Likely renames: a label or relationship type missing from the database that seems to be there by another name is pointed out, with Rename.
 
+**Notebooks**
+- Text cells: write between your queries in Markdown, with headings, lists, tables, links and formulas (`$x^2$`, or `$$…$$` on its own line), using + Add text. Double-click to edit, with a preview. Text is never run, and it's kept in shared notebooks and in Markdown files, both ways. Older versions of GraphEmUp show it as a disabled query.
+- + Add cell is now also above the first cell.
+
 **Drawing models**
 - Views: work with part of a large model in a smaller drawing with only some of its labels, placed their own way. Make one from the selected boxes, a group, a label and what's linked to it, or a use case. A number on a box says how many labels linked to it aren't in the view: click it to bring them. The model stays one: a label renamed in a view is renamed everywhere, and taking one out of a view doesn't delete it. Views are saved in the model's file, and older versions of GraphEmUp drop them when they save the model.
 - Use cases: say what the model must be able to answer, by hand or from the queries in your notebooks, each with its path (`Actor-ACTED_IN->Movie`). The new tab shows which ones a change to the model breaks, adds what's missing, and starts a query for them in a notebook.
