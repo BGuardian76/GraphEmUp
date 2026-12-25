@@ -35,6 +35,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 **Notebooks**
 - Text cells: write between your queries in Markdown, with headings, lists, tables, links and formulas (`$x^2$`, or `$$…$$` on its own line), using + Add text. Double-click to edit, with a preview. Text is never run, and it's kept in shared notebooks and in Markdown files, both ways. Older versions of GraphEmUp show it as a disabled query.
 - Graph facts, in a result graph's Analyse menu: what kind of graph is shown, with its size, density, degrees, islands, diameter, triangles and clustering, and whether it's connected, a tree, bipartite, acyclic or Eulerian. Show highlights why on the drawing (the cycle, the longest shortest path, the two sides). Copy the facts, or add them as text below the query. They're of the graph shown, not the whole database.
+- Matrix, in a result graph's Analyse menu: the adjacency, degree, Laplacian or incidence matrix of the graph shown, following directions or not, ordered by label, name, degree or island. Point at a cell to see its nodes and relationships on the drawing. Copy it as LaTeX, NumPy, MATLAB or CSV, or add a small one as a formula below the query.
 - Export graphs to other tools: TikZ for figures in LaTeX, laid out as on screen; GraphML with properties, positions and colors for Gephi, yEd, NetworkX or igraph; and edge lists separated by commas, tabs or spaces. For result graphs and the schema.
 - + Add cell is now also above the first cell.
 
