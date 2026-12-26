@@ -53,6 +53,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - A label's Properties list its relationships by type and direction, each a way to it and, while comparing, with how they differ.
 - A label's or relationship's properties are a click away while another tab is showing: use the handle on the box's bottom edge, or Properties in the right-click menu.
 
+**App Settings**
+- Search: type a word to find it in every section, in names, explanations and choices, and change the setting right there. Ctrl+F (⌘F on a Mac) goes to the search.
+- Each section's parts are listed at the left, to go straight to one, and have a clear title and a box of their own, as in Connection Settings too.
+
 ### Changed
 - Connections use a complete schema by default, including those you already had, unless you had chosen how properties are read in Connection Settings → Schema.
 - Comparing a model looks only at what the model draws by default, for models of part of a database. Whole database also lists what only the database has.
@@ -65,6 +69,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - How to draw a model has its own Help tab in the side panel, instead of being at the end of Properties.
 
 ### Fixed
+- App Settings and Connection Settings: each section opens at its top, instead of where the last one was scrolled to.
 - After typing a label in the model window's bottom box and clicking the drawing, Delete and Undo work on the drawing again, instead of staying in the box.
 - Two people working on the same model file: saving now checks first whether someone else changed it, instead of writing over their version. If you both changed the drawing, GraphEmUp asks whose to keep, and the notes of both are kept either way. A file left with git conflicts isn't written over without asking.
 - A model made from a connection's schema no longer shows false differences when compared with that same database.
