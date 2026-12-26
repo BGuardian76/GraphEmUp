@@ -56,6 +56,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 **App Settings**
 - Search: type a word to find it in every section, in names, explanations and choices, and change the setting right there. Ctrl+F (⌘F on a Mac) goes to the search.
 - Each section's parts are listed at the left, to go straight to one, and have a clear title and a box of their own, as in Connection Settings too.
+- App Settings and Connection Settings open over the window you're in, instead of taking you to the main window. Connections are still added and deleted in the main window.
+- After changing a connection's address, user, password or database, its open windows say they still use the old one, with a Reconnect button. Your notebook and its results stay, and nothing reconnects by itself.
 
 ### Changed
 - Connections use a complete schema by default, including those you already had, unless you had chosen how properties are read in Connection Settings → Schema.
@@ -70,6 +72,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 - App Settings and Connection Settings: each section opens at its top, instead of where the last one was scrolled to.
+- Saving a connection's settings writes only what you changed, so it can't undo something saved from another window meanwhile.
+- Esc closes App Settings when they are open over Connection Settings, instead of doing nothing.
 - After typing a label in the model window's bottom box and clicking the drawing, Delete and Undo work on the drawing again, instead of staying in the box.
 - Two people working on the same model file: saving now checks first whether someone else changed it, instead of writing over their version. If you both changed the drawing, GraphEmUp asks whose to keep, and the notes of both are kept either way. A file left with git conflicts isn't written over without asking.
 - A model made from a connection's schema no longer shows false differences when compared with that same database.
