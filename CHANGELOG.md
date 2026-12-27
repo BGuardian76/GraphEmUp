@@ -77,6 +77,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - How to draw a model has its own Help tab in the side panel, instead of being at the end of Properties.
 
 ### Fixed
+- Shared notebooks: when someone else changes a notebook's file while you're editing it, their version is no longer written over before you've chosen which one to keep.
+- If the file with your connections, or the one with their passwords, can't be read, GraphEmUp says so and leaves it as it is, instead of starting an empty one over it.
 - App Settings and Connection Settings: each section opens at its top, instead of where the last one was scrolled to.
 - Saving a connection's settings writes only what you changed, so it can't undo something saved from another window meanwhile.
 - Esc closes App Settings when they are open over Connection Settings, instead of doing nothing.
