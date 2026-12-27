@@ -23,7 +23,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Leave a note, a decision or a question on a label, a relationship, one of their properties, a kind or the whole model, from the right-click menu or in Properties. Notes can be replied to, and questions resolved.
 - They're signed with your name, asked for the first time and kept in App Settings → General.
 - A speech bubble marks what has notes, yellow while a question is open. Notes on the whole model show as a button in the canvas's top left corner. The new Notes tab lists them all, with a filter.
-- They're saved in the model's file, so a shared model brings its notes along. Older versions of GraphEmUp drop them when they save the model.
+- They're saved in the model's file, so a shared model brings its notes along.
 - Exporting a model as Markdown can include its decisions and questions, and the other notes if you want, with their replies and the names of who wrote them.
 
 **Comparing a model with a database**
@@ -66,6 +66,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - After changing a connection's address, user, password or database, its open windows say they still use the old one, with a Reconnect button. Your notebook and its results stay, and nothing reconnects by itself.
 
 ### Changed
+- **Update everyone who shares models with you.** Models saved by this version can't be opened by earlier ones, which ask to update instead of losing the notes, views, use cases and kinds they don't know. Your existing models open as always, and are saved in the new format when you change them.
 - Connections use a complete schema by default, including those you already had, unless you had chosen how properties are read in Connection Settings → Schema.
 - Comparing a model looks only at what the model draws by default, for models of part of a database. Whole database also lists what only the database has.
 - Comparing a model marks its differences with symbols as well as colours: ≠ for different and ✕ for missing from the database, on boxes and relationships, in the Differences tab and in exported images. Missing is no longer dashed, so it can't be taken for a kind.
