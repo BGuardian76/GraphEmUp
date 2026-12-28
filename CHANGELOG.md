@@ -25,7 +25,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - They're signed with your name, asked for the first time and kept in App Settings → General.
 - A speech bubble marks what has notes, yellow while a question is open. Notes on the whole model show as a button in the canvas's top left corner. The new Notes tab lists them all, with a filter.
 - They're saved in the model's file, so a shared model brings its notes along.
-- Exporting a model as Markdown can include its decisions and questions, and the other notes if you want, with their replies and the names of who wrote them.
+- A model's documentation can include its decisions and questions, and the other notes if you want, with their replies and the names of who wrote them.
 
 **Comparing a model with a database**
 - The new Differences tab lists the differences by label, with a filter, fixes and Previous / Next, and Fade on the drawing dims what's alike. The labels that differ most go first, or choose A to Z.
@@ -60,7 +60,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Reach a label that's out of view, to relate it or say it's a kind of another: the view moves along when you drag to the edge of the canvas, and clicking the arrow or the triangle on a box, instead of dragging it, opens a list of labels to choose from (or type a new one, for a relationship). Add a relationship to… in the right-click menu opens it too.
 - A label's Properties list its relationships by type and direction, each a way to it and, while comparing, with how they differ.
 - A label's or relationship's properties are a click away while another tab is showing: use the handle on the box's bottom edge, or Properties in the right-click menu.
-- Descriptions of properties: Descriptions, under a label's or a relationship's properties, shows a line under each one to say what it means. They go in Markdown exports and in the schema's documentation.
+- Descriptions of properties: Descriptions, under a label's or a relationship's properties, shows a line under each one to say what it means. They go in the documentation of the model and of the schema.
+- Model documentation: Export → Documentation… in a model's window writes the whole model as one HTML file or as Markdown with its images: its drawing and those of its views, its labels, relationships and properties with their descriptions, its use cases and what has no description yet. It replaces the export as Markdown.
 
 **App Settings**
 - Search: type a word to find it in every section, in names, explanations and choices, and change the setting right there. Ctrl+F (⌘F on a Mac) goes to the search.
