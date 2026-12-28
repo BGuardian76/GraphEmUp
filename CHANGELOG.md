@@ -66,6 +66,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - After changing a connection's address, user, password or database, its open windows say they still use the old one, with a Reconnect button. Your notebook and its results stay, and nothing reconnects by itself.
 
 ### Changed
+- **Writes start off in notebooks from others.** A shared or imported notebook that writes to the database now asks with a notice, and **Allow writes** turns them on for that notebook, in that connection, on your computer only. Shared notebooks you already write from ask once too.
+- **Cells that run by themselves only read.** A cell that runs again when another one's result or selection changes can no longer create, change or delete data: press **Run** in it for that.
 - **Update everyone who shares models with you.** Models saved by this version can't be opened by earlier ones, which ask to update instead of losing the notes, views, use cases and kinds they don't know. Your existing models open as always, and are saved in the new format when you change them.
 - Connections use a complete schema by default, including those you already had, unless you had chosen how properties are read in Connection Settings → Schema.
 - Comparing a model looks only at what the model draws by default, for models of part of a database. Whole database also lists what only the database has.
