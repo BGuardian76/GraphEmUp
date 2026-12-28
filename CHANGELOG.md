@@ -95,6 +95,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Moving the view with the right button or Space no longer cancels a relationship waiting for its second label, and moving it exactly sideways or up and down no longer jumps back.
 - A name typed while zoomed out is big enough to read.
 - The Models tab no longer shows models from shared folders as recent files for a moment, and coming back to it shows its list at once.
+- Graphs stay sharp when you move the window to a monitor with another scale.
+- Windows: saving connections, settings and other files waits a moment when another program, such as an antivirus, is reading them, instead of failing.
 
 ## [0.1.24] - 2026-12-23
 ### Added
