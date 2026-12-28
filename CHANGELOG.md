@@ -49,6 +49,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - One side panel for a graph's details, facts, matrix, ranking and groups, with a tab each, beside the graph instead of over it. The graph makes room, and goes back to how it was when the panel closes. In narrow cells it still goes over the graph.
 - Hide query folds a cell's query to its first line, giving its room to the result.
 - Clearer cells: the query with Run, then the result with its views as tabs and its rows and time. Profile and auto-refresh are in the ▾ beside Run, Format is in the editor's corner, and moving, duplicating, renaming, disabling and deleting a cell are in its ⋯ menu.
+- A notebook as a report, to read without GraphEmUp: Export → Report… in its ⋯ menu writes its texts, formulas and results (tables, charts, graphs, what Python showed) as one HTML file that works without internet, or as Markdown with a folder of images. Queries and Python code are left out unless you ask for them.
 
 **Drawing models**
 - Views: work with part of a large model in a smaller drawing with only some of its labels, placed their own way. Make one from the selected boxes, a group, a label and what's linked to it, or a use case. A number on a box says how many labels linked to it aren't in the view: click it to bring them. The model stays one: a label renamed in a view is renamed everywhere, and taking one out of a view doesn't delete it. Views are saved in the model's file, and older versions of GraphEmUp drop them when they save the model.
