@@ -18,6 +18,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Light on the server: a database is read only once at a time in the whole app. Other windows, and other connections to the same database, wait for that read, and connections with the same address, database and user share the result.
 - See which schema you have: each connection's schema icon has a ✓ when a complete schema is saved or a ~ when it uses a sample, and a Sample tag shows in the schema window, notebooks and Compare. Use a sample goes back to one.
 - Reminder of an old schema: new properties can't be noticed without reading everything again, so after 7 days GraphEmUp says how old the schema is and offers to read it again. Connection Settings → Schema changes the days or turns it off. It also says when labels or relationship types were added or removed since; with Complete chosen, it then reads the schema again by itself.
+- Schema documentation, or data dictionary: Export → Documentation… in the schema window writes every label and relationship with its properties, types, rules, indexes and a drawing, in HTML or Markdown. The descriptions come from the model you choose, and it lists what still has none. It contains no data from the database.
 
 **Notes on models**
 - Leave a note, a decision or a question on a label, a relationship, one of their properties, a kind or the whole model, from the right-click menu or in Properties. Notes can be replied to, and questions resolved.
@@ -59,6 +60,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Reach a label that's out of view, to relate it or say it's a kind of another: the view moves along when you drag to the edge of the canvas, and clicking the arrow or the triangle on a box, instead of dragging it, opens a list of labels to choose from (or type a new one, for a relationship). Add a relationship to… in the right-click menu opens it too.
 - A label's Properties list its relationships by type and direction, each a way to it and, while comparing, with how they differ.
 - A label's or relationship's properties are a click away while another tab is showing: use the handle on the box's bottom edge, or Properties in the right-click menu.
+- Descriptions of properties: Descriptions, under a label's or a relationship's properties, shows a line under each one to say what it means. They go in Markdown exports and in the schema's documentation.
 
 **App Settings**
 - Search: type a word to find it in every section, in names, explanations and choices, and change the setting right there. Ctrl+F (⌘F on a Mac) goes to the search.
