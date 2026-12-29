@@ -25,7 +25,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Check the schema, in the Analyse menu: lists what's worth a look, such as properties that only a few labels lack, properties stored with several types, names written in several ways (`createdAt` and `created_at`), and labels connected to nothing. Click one to see it in the graph, or copy the whole list.
 - Examples ▾, beside the query: questions in plain words, such as "Which labels have no name?", filled in with names from your schema or with what you've selected. Choosing one writes the query and runs it.
 - Recent ▾: the last 20 schema queries that ran in each connection, to run them again.
-- Results in the same table as notebooks: sort, filter, choose columns, copy and export. Labels and relationships show their properties or, when comparing, what changed; click one to see it in the graph. Paths are written out, such as `Person –ACTED_IN→ Movie`.
+- Results in the same table as notebooks, up to 100,000 rows: sort, filter, choose columns, copy and export. Labels and relationships show their properties or, when comparing, what changed; click one to see it in the graph. Paths are written out, such as `Person –ACTED_IN→ Movie`.
 - Arrange and Analyse menus, as in result graphs: by force, in layers, in a circle, by degree or around a label, and the matrix, the most connected labels, communities and islands.
 - Right-click a label to query from it, arrange around it, hide it, or show only it and its neighbours. Ctrl-click picks several, to hide them, keep only them or make a model of them.
 - Search labels, relationship types and property names in the graph, with Ctrl+F (⌘F on a Mac).
@@ -97,6 +97,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Fixed
 - Two queries sent to a notebook, the Performance window or a model in quick succession, or while its window was still opening, both arrive. The first could be lost.
 - A window that's minimized is restored when something is sent to it or it's opened again, and asking for one that's just closing opens it anew.
+- Very large graphs, of more than about 65,000 nodes, can be exported, and selected or highlighted whole, instead of failing.
 - App Settings → General ▸ "Minimize this window after opening a connection" now works.
 - Settings and colors changed quickly one after another are all kept. A change made while the one before was being saved could be undone.
 - A schema query still running when the schema is read again, or another version is chosen, runs again on the new one. It used to dim the whole graph as if nothing matched.
