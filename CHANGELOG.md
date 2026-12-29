@@ -95,6 +95,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - How to draw a model has its own Help tab in the side panel, instead of being at the end of Properties.
 
 ### Fixed
+- Two queries sent to a notebook, the Performance window or a model in quick succession, or while its window was still opening, both arrive. The first could be lost.
+- A window that's minimized is restored when something is sent to it or it's opened again, and asking for one that's just closing opens it anew.
+- App Settings → General ▸ "Minimize this window after opening a connection" now works.
+- Settings and colors changed quickly one after another are all kept. A change made while the one before was being saved could be undone.
+- A schema query still running when the schema is read again, or another version is chosen, runs again on the new one. It used to dim the whole graph as if nothing matched.
 - Clicking a node in a graph no longer moves the others: they only move when you drag it.
 - Connections from a JSON file keep the types of the properties, when the file has them.
 - Shared notebooks: when someone else changes a notebook's file while you're editing it, their version is no longer written over before you've chosen which one to keep.
