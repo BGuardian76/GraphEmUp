@@ -20,6 +20,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Reminder of an old schema: new properties can't be noticed without reading everything again, so after 7 days GraphEmUp says how old the schema is and offers to read it again. Connection Settings → Schema changes the days or turns it off. It also says when labels or relationship types were added or removed since; with Complete chosen, it then reads the schema again by itself.
 - Schema documentation, or data dictionary: Export → Documentation… in the schema window writes every label and relationship with its properties, types, rules, indexes and a drawing, in HTML or Markdown. The descriptions come from the model you choose, and it lists what still has none. It contains no data from the database.
 
+**Schema window**
+- Routes between two labels: see every way to get from one to the other, up to 4 steps, with no Cypher. Right-click a label ▸ Routes from here to…, Ctrl-click two labels and right-click, or use Analyse ▸ Routes between labels. Each route lights up in the graph. Skip labels that connect to almost everything, or follow only the arrows' direction. Copy a route as a query for your data, or open it in a notebook.
+- Check the schema, in the Analyse menu: lists what's worth a look, such as properties that only a few labels lack, properties stored with several types, names written in several ways (`createdAt` and `created_at`), and labels connected to nothing. Click one to see it in the graph, or copy the whole list.
+- Examples ▾, beside the query: questions in plain words, such as "Which labels have no name?", filled in with names from your schema or with what you've selected. Choosing one writes the query and runs it.
+- Recent ▾: the last 20 schema queries that ran in each connection, to run them again.
+- Results in the same table as notebooks: sort, filter, choose columns, copy and export. Labels and relationships show their properties or, when comparing, what changed; click one to see it in the graph. Paths are written out, such as `Person –ACTED_IN→ Movie`.
+- Arrange and Analyse menus, as in result graphs: by force, in layers, in a circle, by degree or around a label, and the matrix, the most connected labels, communities and islands.
+- Right-click a label to query from it, arrange around it, hide it, or show only it and its neighbours. Ctrl-click picks several, to hide them, keep only them or make a model of them.
+- Search labels, relationship types and property names in the graph, with Ctrl+F (⌘F on a Mac).
+
 **Notes on models**
 - Leave a note, a decision or a question on a label, a relationship, one of their properties, a kind or the whole model, from the right-click menu or in Properties. Notes can be replied to, and questions resolved.
 - They're signed with your name, asked for the first time and kept in App Settings → General.
@@ -70,6 +80,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - After changing a connection's address, user, password or database, its open windows say they still use the old one, with a Reconnect button. Your notebook and its results stay, and nothing reconnects by itself.
 
 ### Changed
+- **The schema window works like a notebook cell.** The query is at the top, folded to one line until you click it, with its results below as Graph or Table, and the details beside the graph. Enter now starts a new line: run with Ctrl+Enter or Shift+Enter (⌘+Enter on a Mac).
 - **Writes start off in notebooks from others.** A shared or imported notebook that writes to the database now asks with a notice, and **Allow writes** turns them on for that notebook, in that connection, on your computer only. Shared notebooks you already write from ask once too.
 - **Cells that run by themselves only read.** A cell that runs again when another one's result or selection changes can no longer create, change or delete data: press **Run** in it for that.
 - **Update everyone who shares models with you.** Models saved by this version can't be opened by earlier ones, which ask to update instead of losing the notes, views, use cases and kinds they don't know. Your existing models open as always, and are saved in the new format when you change them.
@@ -84,6 +95,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - How to draw a model has its own Help tab in the side panel, instead of being at the end of Properties.
 
 ### Fixed
+- Clicking a node in a graph no longer moves the others: they only move when you drag it.
+- Connections from a JSON file keep the types of the properties, when the file has them.
 - Shared notebooks: when someone else changes a notebook's file while you're editing it, their version is no longer written over before you've chosen which one to keep.
 - If the file with your connections, or the one with their passwords, can't be read, GraphEmUp says so and leaves it as it is, instead of starting an empty one over it.
 - App Settings and Connection Settings: each section opens at its top, instead of where the last one was scrolled to.
