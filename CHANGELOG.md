@@ -7,11 +7,23 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+**Work as a team, without git.** GraphEmUp can now connect to a team server, where people share notebooks and models with their own accounts, roles, history and trash. It's optional: without one, GraphEmUp works as always, with everything on your computer. The server, GraphEmUp Server, is a separate program that each team runs itself. It isn't available to download yet.
+
 **Your schema is now complete.** GraphEmUp used to look at only some of your nodes, so rare properties could be missing, and differently each time. Now it reads every node and relationship once, in the background, and saves the result. On a very large or busy database you can choose a sample instead: see [Complete or sample schemas](https://github.com/BGuardian76/GraphEmUp#complete-or-sample-schemas).
 
 **Models are ready for teams.** Leave notes, decisions and questions on a model, reply to them, and share the model's file without writing over each other's work. Comparing a model with a database now helps you go through the differences and fix them.
 
 ### Added
+
+**Team servers**
+- Connect to a server, in a notebook's + menu or beside Servers in the Models tab, with an invitation link or your account, directly over HTTPS or through Kubernetes with `kubectl`. Its teams and folders show in your usual lists, and Copy to server… and Move to server… take your notebooks and models there.
+- Changes are saved by themselves, and everyone sees them in a moment, with who made them. If two people change the same one, GraphEmUp asks whose to use, or keeps yours as a copy.
+- Works without connection: the server's notebooks and models are kept on your computer too, and what you change is sent when it's back.
+- History: who saved each version, when and what changed. Open one as a copy, or go back to it for everyone.
+- Trash: each team keeps what's deleted for 30 days.
+- People: managers invite with a link, and choose who can view, edit or manage each team, and which of its folders other teams see. My account has your name, email, password and the computers where you're signed in.
+- Administration, for whoever runs the server: its teams and everyone's accounts.
+- Your queries go straight from your computer to Neo4j, never through the server. It never gets your connections, their passwords or your results: notebooks are shared without them.
 
 **Schemas**
 - Complete schemas: the first time a connection's schema is needed, GraphEmUp goes through the whole database, showing its progress, with Stop, while you keep working with a quick sample. The result has every label, relationship type and property, with all the types each property has, and only relationships that really exist. It's saved on your computer and used by the schema window, snapshots, notebooks (autocomplete and the AI assistant), new models and Compare. Only names and types are saved, never your data.
@@ -63,7 +75,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - A notebook as a report, to read without GraphEmUp: Export → Report… in its ⋯ menu writes its texts, formulas and results (tables, charts, graphs, what Python showed) as one HTML file that works without internet, or as Markdown with a folder of images. Queries and Python code are left out unless you ask for them.
 
 **Drawing models**
-- Views: work with part of a large model in a smaller drawing with only some of its labels, placed their own way. Make one from the selected boxes, a group, a label and what's linked to it, or a use case. A number on a box says how many labels linked to it aren't in the view: click it to bring them. The model stays one: a label renamed in a view is renamed everywhere, and taking one out of a view doesn't delete it. Views are saved in the model's file, and older versions of GraphEmUp drop them when they save the model.
+- Views: work with part of a large model in a smaller drawing with only some of its labels, placed their own way. Make one from the selected boxes, a group, a label and what's linked to it, or a use case. A number on a box says how many labels linked to it aren't in the view: click it to bring them. The model stays one: a label renamed in a view is renamed everywhere, and taking one out of a view doesn't delete it. Views are saved in the model's file.
 - Use cases: say what the model must be able to answer, by hand or from the queries in your notebooks, each with its path (`Actor-ACTED_IN->Movie`). The new tab shows which ones a change to the model breaks, adds what's missing, and starts a query for them in a notebook.
 - Required, unique and key properties: say what identifies a label, and what must always be there, with the button beside each property's type or by typing it (`id: Integer key`). They show on the boxes and in images, Markdown and Arrows exports. Compare checks them against the database's constraints, new models from a database come with them, and Checks lists the labels with no key.
 - Kinds: say that a label is a kind of another, such as Actor of Person, with the Kind tool (K), by dragging the triangle on a box's top edge, from the right-click menu or in Properties. It's drawn as a dotted line. Kinds are only for reading the model: images, exports, Compare and Checks leave them out.
@@ -84,6 +96,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **Writes start off in notebooks from others.** A shared or imported notebook that writes to the database now asks with a notice, and **Allow writes** turns them on for that notebook, in that connection, on your computer only. Shared notebooks you already write from ask once too.
 - **Cells that run by themselves only read.** A cell that runs again when another one's result or selection changes can no longer create, change or delete data: press **Run** in it for that.
 - **Update everyone who shares models with you.** Models saved by this version can't be opened by earlier ones, which ask to update instead of losing the notes, views, use cases and kinds they don't know. Your existing models open as always, and are saved in the new format when you change them.
+- Notebooks keep what a later version of GraphEmUp added to them, and one in a newer format isn't opened, asking to update, instead of being saved with parts missing.
 - Connections use a complete schema by default, including those you already had, unless you had chosen how properties are read in Connection Settings → Schema.
 - Comparing a model looks only at what the model draws by default, for models of part of a database. Whole database also lists what only the database has.
 - Comparing a model marks its differences with symbols as well as colours: ≠ for different and ✕ for missing from the database, on boxes and relationships, in the Differences tab and in exported images. Missing is no longer dashed, so it can't be taken for a kind.

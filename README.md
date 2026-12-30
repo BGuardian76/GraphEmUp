@@ -14,6 +14,7 @@ This repository hosts **installers and release notes only**. It is the public do
 - **Graph exploration:** expand and hide nodes, find paths, search, many layouts, and analyse results (PageRank, betweenness, communities, and facts such as diameter, cycles or density) without any server plugin.
 - **Graph modeller:** design a graph model by drawing or typing it, start it from a database's schema or an arrows.app file, arrange it by groups or around a label, compare it with a live database or a snapshot and go through the differences, leave notes, decisions and questions on it, keep versions, and export it as PNG, SVG, Markdown or Arrows JSON. Works with models of hundreds of labels and thousands of relationships.
 - **Shared folders:** keep notebooks and models in a folder such as a git repository, so the whole team sees the same ones; changes from a `git pull` show up on their own, and saving a model doesn't write over someone else's version without asking.
+- **Team servers (optional):** share notebooks and models in a team without git, with accounts, roles, history and a trash, and keep working without connection. See [Team servers](#team-servers).
 - **Voyage:** a 3D window to leave running while you present a database: a sailboat or a spaceship travels through its real data, with nodes as lights in their label's colour, optional ambient sound and fullscreen. It only reads.
 - **Query performance:** execution plans, query history, what the server is running now, a browser for the server's `query.log`, and index health (unused, duplicated and missing indexes).
 - **AI assistant (optional, uses Claude Code):** ask about a database's schema and get suggested queries, which you review and run yourself.
@@ -38,6 +39,22 @@ Neo4j keeps no list of which properties each label has, so the only way to know 
 - With Complete chosen, it's read again when you ask, or when labels or relationship types are added or removed. New properties on labels you already have can't be noticed that way, so after 7 days GraphEmUp reminds you that the schema is getting old.
 - The icon of each connection's schema shows which one you have: ✓ or ~.
 - Only the names of labels, relationship types and properties, and the properties' types, are read into the schema and saved: never your data.
+
+## Team servers
+
+GraphEmUp needs no server: everything stays on your computer. A team that wants to share its notebooks and models can use a shared folder or, from GraphEmUp 0.2.0, connect to **GraphEmUp Server**, a separate program that each team runs itself, with Docker or in Kubernetes.
+
+| | Shared folder | GraphEmUp Server |
+|---|---|---|
+| Needs | a folder everyone has, such as a git repository | a server your team runs |
+| Changes reach the others | with git or the synced folder | by themselves, in a moment |
+| Who can view or edit | whoever can use the folder | roles in each team |
+| Earlier versions | those git keeps | all, with who saved them |
+
+- **What the server has:** your team's accounts, notebooks (their text, queries, parameters and Python code) and models.
+- **What it never gets:** your connections, their passwords or your results. Queries go straight from your computer to Neo4j.
+
+GraphEmUp Server isn't available to download yet.
 
 ## Download
 
